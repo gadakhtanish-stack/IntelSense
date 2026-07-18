@@ -492,12 +492,78 @@ By the end of the project, IntelSense will provide:
 - A scalable architecture that separates the frontend, backend, AI service, and database.
 - A scalable architecture that separates the frontend, backend, AI service, and database.
 - A scalable architecture that separates the frontend, backend, AI service, and database.
-AI Customer Sentiment Analysis & Business Intelligence Platform
+
+## 🚀 New Real-Time Features (v2.0)
+
+IntelSense now includes **complete real-time capabilities** powered by WebSockets and STOMP messaging:
+
+### Live Features
+
+1. **Live Review Updates** - See reviews appear instantly across all connected clients
+2. **Real-time Sentiment Analysis** - Predictions update instantly as reviews are submitted
+3. **Live Editing Sessions** - Multiple users can edit reviews concurrently with conflict detection
+4. **Optimistic Updates** - Instant UI feedback with automatic server sync
+5. **Event Streaming** - Complete audit trail and activity log
+6. **Active Sessions** - Track who's currently viewing and editing
+7. **Notifications** - Real-time alerts for all users
+8. **Conflict Resolution** - Intelligent handling of concurrent edits
+
+### Technology Stack
+
+**Frontend (Real-time)**
+- React Hooks for real-time state management
+- WebSocket with STOMP protocol
+- SockJS for fallback compatibility
+- Optimistic updates with conflict resolution
+- Custom hooks for real-time data synchronization
+
+**Backend (Real-time)**
+- Spring WebSocket with STOMP message broker
+- Real-time message broadcasting
+- Concurrent session management
+- Audit logging and event streaming
+- Optimistic locking support
+
+**Database (Real-time)**
+- Migration system for schema versioning
+- Audit trail tables
+- Session tracking tables
+- Event stream for synchronization
+- Change tracking for conflict detection
+
+### Quick Start
+
+See [SETUP_GUIDE.md](SETUP_GUIDE.md) for detailed setup instructions.
+
+```bash
+# 1. Database Setup
+cd database/migrations
+./run-migrations.sh
+
+# 2. Backend
+cd backend
+mvn spring-boot:run
+
+# 3. Frontend
+cd frontend
+npm install && npm run dev
+```
+
+Backend: http://localhost:8080
+Frontend: http://localhost:5173
+WebSocket: ws://localhost:8080/ws/connect
+
+### Documentation
+
+- **[REALTIME_FEATURES.md](REALTIME_FEATURES.md)** - Complete real-time features guide
+- **[SETUP_GUIDE.md](SETUP_GUIDE.md)** - Installation and configuration
+- **[database/migrations/README.md](database/migrations/README.md)** - Database migration guide
 
 ## Tech Stack
 
-- Java Spring Boot
-- React
+- Java Spring Boot (with WebSocket)
+- React (with real-time hooks)
 - FastAPI
 - Hugging Face BERT
-- MySQL
+- MySQL (with migrations)
+
